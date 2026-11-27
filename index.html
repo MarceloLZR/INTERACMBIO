@@ -18,8 +18,28 @@
   <canvas id="snow-canvas" class="fx-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" class="fx-canvas fx-canvas--top" aria-hidden="true"></canvas>
 
-  <!-- Cinta decorativa superior tipo papel de regalo -->
+  <!-- Cinta decorativa superior tipo papel de regalo + guirnalda navideña -->
   <div class="top-ribbon" aria-hidden="true"></div>
+  <div class="lights-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 54" preserveAspectRatio="none" class="lights-svg">
+      <path d="M0,10 Q75,34 150,12 T300,14 T450,12 T600,15 T750,11 T900,15 T1050,12 T1200,11" fill="none" stroke="#1d3b2a" stroke-width="2.6" />
+      <g class="bulb bulb--red"><circle cx="75" cy="24" r="6.5"/><rect x="72" y="15" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--gold"><circle cx="150" cy="18" r="6.5"/><rect x="147" y="9" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--pine"><circle cx="225" cy="24" r="6.5"/><rect x="222" y="15" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--gold"><circle cx="300" cy="20" r="6.5"/><rect x="297" y="11" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--red"><circle cx="375" cy="23" r="6.5"/><rect x="372" y="14" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--pine"><circle cx="450" cy="18" r="6.5"/><rect x="447" y="9" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--gold"><circle cx="525" cy="24" r="6.5"/><rect x="522" y="15" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--red"><circle cx="600" cy="21" r="6.5"/><rect x="597" y="12" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--pine"><circle cx="675" cy="23" r="6.5"/><rect x="672" y="14" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--gold"><circle cx="750" cy="17" r="6.5"/><rect x="747" y="8" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--red"><circle cx="825" cy="24" r="6.5"/><rect x="822" y="15" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--pine"><circle cx="900" cy="21" r="6.5"/><rect x="897" y="12" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--gold"><circle cx="975" cy="23" r="6.5"/><rect x="972" y="14" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--red"><circle cx="1050" cy="18" r="6.5"/><rect x="1047" y="9" width="6" height="4" rx="1" fill="#241f1a"/></g>
+      <g class="bulb bulb--pine"><circle cx="1125" cy="24" r="6.5"/><rect x="1122" y="15" width="6" height="4" rx="1" fill="#241f1a"/></g>
+    </svg>
+  </div>
 
   <div class="page-wrap">
     <!-- CABECERA TIPO ÁLBUM / TARJETA DE INVITACIÓN -->
@@ -27,28 +47,43 @@
       <div class="hero-main">
         <div class="stamp-row">
           <span class="rubber-stamp">12 DE DICIEMBRE</span>
-          <span class="hand-note">¡Hay parrillada!</span>
+          <span class="hand-note">¡Parrillada navideña!</span>
+          <svg class="holly-doodle" viewBox="0 0 64 42" width="54" height="36" aria-hidden="true">
+            <path d="M29,22 C20,10 8,10 4,18 C11,22 10,27 4,31 C14,35 24,31 29,22 Z" fill="#1d3b2a" stroke="#241f1a" stroke-width="1.6"/>
+            <path d="M35,22 C44,10 56,10 60,18 C53,22 54,27 60,31 C50,35 40,31 35,22 Z" fill="#2b513b" stroke="#241f1a" stroke-width="1.6"/>
+            <circle cx="32" cy="19" r="4.3" fill="#96282a" stroke="#241f1a" stroke-width="1.4"/>
+            <circle cx="27" cy="26" r="4.1" fill="#b03032" stroke="#241f1a" stroke-width="1.4"/>
+            <circle cx="37" cy="26" r="4.1" fill="#96282a" stroke="#241f1a" stroke-width="1.4"/>
+          </svg>
         </div>
 
         <h1 class="hero-title">Intercambio de Navidad</h1>
         <p class="hero-lead">
-          Nos juntamos para cerrar el año con buena carne a la parrilla, algo para brindar y dos rondas de regalos para que nadie se vaya con las manos vacías.
+          Nos juntamos para cerrar el año con buena parrillada, brindis navideño y dos rondas de regalos para que nadie se vaya con las manos vacías.
         </p>
 
         <!-- Ficha práctica del evento -->
         <dl class="event-card" aria-label="Datos de la reunión">
           <div class="event-card__tape" aria-hidden="true"></div>
+          <svg class="tree-stamp" viewBox="0 0 56 68" width="44" height="54" aria-hidden="true">
+            <polygon points="28,3 31,10 38,10 32,14 34,21 28,17 22,21 24,14 18,10 25,10" fill="#b88f36" stroke="#241f1a" stroke-width="1.3"/>
+            <polygon points="28,17 12,37 21,37 9,53 47,53 35,37 44,37" fill="#1d3b2a" stroke="#241f1a" stroke-width="1.6"/>
+            <rect x="24" y="53" width="8" height="10" fill="#8b5e34" stroke="#241f1a" stroke-width="1.4"/>
+            <circle cx="23" cy="33" r="2.3" fill="#96282a"/>
+            <circle cx="34" cy="44" r="2.4" fill="#d8ba8d"/>
+            <circle cx="20" cy="47" r="2.2" fill="#96282a"/>
+          </svg>
           <div class="event-row">
             <dt>Fecha</dt>
             <dd id="event-date">Sábado 12 de diciembre</dd>
           </div>
           <div class="event-row">
             <dt>Hora</dt>
-            <dd id="event-time">[COMPLETAR]</dd>
+            <dd id="event-time">12:00 m. (mediodía)</dd>
           </div>
           <div class="event-row">
             <dt>Lugar</dt>
-            <dd id="event-place">[COMPLETAR]</dd>
+            <dd id="event-place">Casa de Yoshio</dd>
           </div>
           <div class="event-row">
             <dt>Plan</dt>
@@ -60,7 +95,14 @@
       <!-- Cuenta regresiva tipo calendario de escritorio -->
       <aside class="countdown-box" aria-label="Cuenta regresiva hasta el 12 de diciembre">
         <div class="twine-knot" aria-hidden="true"></div>
-        <p class="countdown-label">Falta para el 12 de dic:</p>
+        <div class="countdown-top">
+          <p class="countdown-label">Falta para la parrillada navideña:</p>
+          <svg class="bell-doodle" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+            <path d="M20,6 C13,6 10,12 10,20 L7,28 L33,28 L30,20 C30,12 27,6 20,6 Z" fill="#b88f36" stroke="#241f1a" stroke-width="1.6"/>
+            <circle cx="20" cy="31" r="3" fill="#96282a" stroke="#241f1a" stroke-width="1.4"/>
+            <circle cx="20" cy="5" r="2.2" fill="#96282a" stroke="#241f1a" stroke-width="1.2"/>
+          </svg>
+        </div>
         <div class="countdown-grid" id="countdown" aria-live="polite">
           <div class="cd-unit">
             <span class="cd-num" id="cd-days">--</span>
@@ -114,6 +156,16 @@
 
     <!-- LISTAS DE REGALOS (ETIQUETAS) -->
     <main>
+      <div class="pine-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 80 24" width="68" height="20">
+          <path d="M8,12 C18,6 26,6 34,12 C26,18 18,18 8,12 Z" fill="#1d3b2a"/>
+          <path d="M72,12 C62,6 54,6 46,12 C54,18 62,18 72,12 Z" fill="#2b513b"/>
+          <polygon points="40,2 42.5,8.5 49,9 44,13 45.5,19.5 40,16 34.5,19.5 36,13 31,9 37.5,8.5" fill="#b88f36" stroke="#241f1a" stroke-width="1"/>
+        </svg>
+        <span></span>
+      </div>
+
       <section class="tags-section" aria-labelledby="tags-heading">
         <div class="section-head">
           <div>

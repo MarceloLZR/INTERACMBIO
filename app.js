@@ -5,14 +5,14 @@
 // 1. Pega aquí la URL de tu Firebase Realtime Database (sin "/" al final).
 //    Ejemplo: "https://mi-intercambio-default-rtdb.firebaseio.com"
 //    Si queda vacía, la página guarda todo en este navegador (localStorage).
-const DB_URL = "";
+const DB_URL = "https://intercambio-navidad-81615-default-rtdb.firebaseio.com";
 
 // 2. Datos del evento (cambia la hora, el lugar o la fecha si hace falta)
 const EVENTO = {
   fechaTexto: "Sábado 12 de diciembre",
-  hora: "[COMPLETAR]",
-  lugar: "[COMPLETAR]",
-  fechaObjetivoISO: "2026-12-12T00:00:00"
+  hora: "12:00 m. (mediodía)",
+  lugar: "Casa de Yoshio",
+  fechaObjetivoISO: "2026-12-12T12:00:00"
 };
 
 // 3. Lista oficial de compañeros
@@ -285,12 +285,20 @@ function normalizarLista(raw) {
   return { ideas, gustos };
 }
 
+const ESTAMPAS_NAVIDAD = [
+  '<svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><polygon points="14,2 6,13 10,13 4,21 24,21 18,13 22,13" fill="#1d3b2a" stroke="#241f1a" stroke-width="1.4"/><rect x="12" y="21" width="4" height="5" fill="#8b5e34" stroke="#241f1a" stroke-width="1.2"/></svg>',
+  '<svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><polygon points="14,2 17,10 25,10 19,15 21,24 14,19 7,24 9,15 3,10 11,10" fill="#b88f36" stroke="#241f1a" stroke-width="1.3"/></svg>',
+  '<svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect x="5" y="11" width="18" height="13" rx="2" fill="#96282a" stroke="#241f1a" stroke-width="1.4"/><line x1="14" y1="11" x2="14" y2="24" stroke="#f5ede0" stroke-width="2.4"/><line x1="5" y1="17" x2="23" y2="17" stroke="#f5ede0" stroke-width="2.4"/><path d="M14,11 C10,6 7,8 9,11 M14,11 C18,6 21,8 19,11" fill="none" stroke="#b88f36" stroke-width="1.8"/></svg>',
+  '<svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><path d="M17,24 L17,10 C17,5 10,5 10,10" fill="none" stroke="#96282a" stroke-width="4.5" stroke-linecap="round"/><path d="M17,24 L17,10 C17,5 10,5 10,10" fill="none" stroke="#fcf8f0" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/></svg>',
+  '<svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><circle cx="14" cy="16" r="8" fill="#96282a" stroke="#241f1a" stroke-width="1.4"/><rect x="11.5" y="5.5" width="5" height="3" fill="#b88f36" stroke="#241f1a" stroke-width="1.2"/><path d="M8,16 Q14,19 20,16" fill="none" stroke="#f5ede0" stroke-width="1.6"/></svg>'
+];
+
 function renderizarEtiquetas() {
   const grid = document.getElementById("tags-grid");
   if (!grid) return;
   grid.innerHTML = "";
 
-  PARTICIPANTES.forEach((nombre) => {
+  PARTICIPANTES.forEach((nombre, idx) => {
     const datos = normalizarLista(listasPorPersona[nombre]);
     const tieneIdeas = datos.ideas.length > 0;
 
@@ -304,6 +312,12 @@ function renderizarEtiquetas() {
         ? `Ver o editar etiqueta de ${nombre}, ${datos.ideas.length} ideas`
         : `Anotar ideas en la etiqueta de ${nombre}`
     );
+
+    const doodle = document.createElement("span");
+    doodle.className = "tag-doodle";
+    doodle.setAttribute("aria-hidden", "true");
+    doodle.innerHTML = ESTAMPAS_NAVIDAD[idx % ESTAMPAS_NAVIDAD.length];
+    btn.appendChild(doodle);
 
     const top = document.createElement("div");
     top.className = "tag-top";

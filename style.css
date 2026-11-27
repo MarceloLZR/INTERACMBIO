@@ -80,18 +80,93 @@ body {
   z-index: 60;
 }
 
-/* Cenefa superior tipo cinta navideña */
+/* Cenefa superior tipo cinta navideña + guirnalda */
 .top-ribbon {
-  height: 10px;
+  height: 12px;
   width: 100%;
   background: repeating-linear-gradient(
     -45deg,
     var(--cranberry) 0 18px,
-    var(--paper) 18px 26px,
-    var(--pine) 26px 44px,
-    var(--paper) 44px 52px
+    var(--paper) 18px 25px,
+    var(--pine) 25px 43px,
+    var(--gold) 43px 49px
   );
   border-bottom: 2px solid var(--ink);
+}
+
+.lights-garland {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin-bottom: -0.45rem;
+}
+
+.lights-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: 44px;
+}
+
+.bulb--red circle {
+  fill: #c6383a;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  animation: twinkleA 2.8s ease-in-out infinite;
+}
+
+.bulb--gold circle {
+  fill: #e3b341;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  animation: twinkleB 2.3s ease-in-out infinite;
+}
+
+.bulb--pine circle {
+  fill: #35754e;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  animation: twinkleA 3.2s ease-in-out infinite reverse;
+}
+
+@keyframes twinkleA {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.62; }
+}
+
+@keyframes twinkleB {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.holly-doodle {
+  flex-shrink: 0;
+  transform: rotate(5deg);
+}
+
+.tree-stamp {
+  position: absolute;
+  right: 12px;
+  top: -18px;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+
+.countdown-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.countdown-top .countdown-label {
+  margin-bottom: 0;
+}
+
+.bell-doodle {
+  flex-shrink: 0;
+  transform: rotate(-8deg);
 }
 
 .page-wrap {
@@ -629,13 +704,41 @@ body {
   margin-bottom: 2rem;
 }
 
+.pine-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1.75rem;
+}
+
+.pine-divider span {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed rgba(29, 59, 42, 0.25);
+}
+
+.tag-doodle {
+  position: absolute;
+  top: 9px;
+  right: 12px;
+  opacity: 0.9;
+  pointer-events: none;
+  transform: rotate(6deg);
+}
+
 .envelope-card {
   position: relative;
-  padding: 2rem 1.35rem 1.75rem;
+  padding: 2.25rem 1.35rem 1.75rem;
   background-color: var(--kraft-light);
   border: 2px solid var(--ink);
   border-radius: 6px;
   box-shadow: 6px 6px 0 var(--pine);
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(100% - 10px),
+    transparent calc(100% - 10px)
+  );
+  border-top: 8px solid var(--cranberry);
 }
 
 .wax-seal {
