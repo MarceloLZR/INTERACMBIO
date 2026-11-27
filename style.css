@@ -40,12 +40,13 @@ body {
   line-height: 1.55;
   color: var(--ink);
   background-color: var(--cream);
-  /* Textura sutil de papel artesanal sin degradados artificiales */
+  /* Textura artesanal de papel con micro-confeti navideño sutil */
   background-image:
-    radial-gradient(rgba(120, 96, 68, 0.06) 1px, transparent 0),
-    radial-gradient(rgba(29, 59, 42, 0.04) 1px, transparent 0);
-  background-size: 26px 26px, 41px 41px;
-  background-position: 0 0, 13px 15px;
+    radial-gradient(rgba(150, 40, 42, 0.08) 1.5px, transparent 0),
+    radial-gradient(rgba(29, 59, 42, 0.08) 1.5px, transparent 0),
+    radial-gradient(rgba(184, 143, 54, 0.09) 1.2px, transparent 0);
+  background-size: 38px 38px, 53px 53px, 67px 67px;
+  background-position: 0 0, 17px 21px, 31px 9px;
   overflow-x: clip;
 }
 
@@ -228,10 +229,26 @@ body {
 }
 
 .hero-lead {
-  margin: 0 0 1.4rem;
+  margin: 0 0 1rem;
   max-width: 56ch;
   font-size: 1.06rem;
   color: var(--muted);
+}
+
+.hero-scene {
+  margin: 0 0 1.2rem;
+  padding: 0.45rem 0.75rem 0.25rem;
+  max-width: 420px;
+  background: rgba(252, 248, 240, 0.75);
+  border: 1.5px dashed rgba(29, 59, 42, 0.35);
+  border-radius: 10px;
+  transform: rotate(-0.6deg);
+}
+
+.scene-svg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Ficha del evento tipo tarjeta rayada */
@@ -286,25 +303,26 @@ body {
   color: var(--ink);
 }
 
-/* Bloque cuenta regresiva en papel kraft */
+/* Bloque cuenta regresiva tipo calendario navideño de escritorio */
 .countdown-box {
   position: relative;
-  padding: 1.5rem 1.25rem 1.3rem;
+  padding: 1.55rem 1.25rem 1.35rem;
   background-color: var(--kraft-light);
-  border: 1.5px solid var(--ink);
-  border-radius: 6px;
-  box-shadow: 5px 5px 0 rgba(29, 59, 42, 0.22);
+  border: 2px solid var(--ink);
+  border-top: 10px solid var(--cranberry);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 var(--pine);
   transform: rotate(1.1deg);
 }
 
 .twine-knot {
   position: absolute;
-  top: -11px;
+  top: -16px;
   right: 26px;
   width: 72px;
   height: 20px;
-  background: rgba(252, 248, 240, 0.72);
-  border: 1px solid rgba(36, 31, 26, 0.18);
+  background: rgba(252, 248, 240, 0.8);
+  border: 1px solid rgba(36, 31, 26, 0.2);
   transform: rotate(4deg);
 }
 
@@ -324,11 +342,14 @@ body {
 }
 
 .cd-unit {
+  position: relative;
   background: var(--paper);
   border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  padding: 0.65rem 0.25rem 0.5rem;
+  border-top: 7px solid var(--pine);
+  border-radius: 6px;
+  padding: 0.65rem 0.25rem 0.55rem;
   text-align: center;
+  box-shadow: 0 2px 0 rgba(36, 31, 26, 0.14);
 }
 
 .cd-num {
@@ -422,6 +443,32 @@ body {
 .tape--right {
   right: 22px;
   transform: rotate(3.5deg);
+}
+
+.tape--dots {
+  background-color: rgba(29, 59, 42, 0.82);
+  background-image: radial-gradient(var(--paper) 1.5px, transparent 0);
+  background-size: 8px 8px;
+}
+
+.tape--stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(150, 40, 42, 0.85) 0 5px,
+    rgba(252, 248, 240, 0.9) 5px 10px
+  );
+}
+
+.note-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.note-icon {
+  flex-shrink: 0;
+  transform: rotate(5deg);
 }
 
 .note-tag {
@@ -522,43 +569,52 @@ body {
   flex-direction: column;
   text-align: left;
   width: 100%;
-  min-height: 235px;
-  padding: 2.35rem 1.25rem 1.25rem;
+  min-height: 245px;
+  padding: 2.55rem 1.25rem 1.25rem;
   font: inherit;
   color: var(--ink);
   background-color: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: 16px 16px 8px 8px;
-  box-shadow: 4px 5px 0 rgba(36, 31, 26, 0.16);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(150, 40, 42, 0.14) 0 8px,
+    rgba(29, 59, 42, 0.12) 8px 16px,
+    transparent 16px 24px
+  );
+  background-size: 100% 24px;
+  background-repeat: no-repeat;
+  background-position: top left;
+  border: 2px solid var(--ink);
+  border-radius: 30px 30px 10px 10px;
+  box-shadow: 4px 6px 0 rgba(36, 31, 26, 0.18);
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.2s ease;
 }
 
 /* Cordel y ojal de cartón arriba de la etiqueta */
 .gift-tag::before {
   content: "";
   position: absolute;
-  top: -15px;
+  top: -17px;
   left: 50%;
   transform: translateX(-50%);
-  width: 4px;
-  height: 22px;
+  width: 5px;
+  height: 24px;
   background: repeating-linear-gradient(
     to bottom,
     var(--cranberry) 0 4px,
     var(--paper) 4px 8px
   );
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .gift-tag::after {
   content: "";
   position: absolute;
-  top: 11px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--cream);
   border: 2.5px solid var(--gold);
@@ -572,10 +628,21 @@ body {
 
 .gift-tag:nth-child(3n + 2) {
   background-color: var(--kraft-light);
+  background-image: radial-gradient(rgba(150, 40, 42, 0.22) 2px, transparent 0);
+  background-size: 12px 12px;
+  background-position: 0 0;
+  background-repeat: repeat-x;
 }
 
 .gift-tag:nth-child(3n + 3) {
   background-color: var(--sage-paper);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(29, 59, 42, 0.14) 0 12px,
+    rgba(184, 143, 54, 0.18) 12px 24px
+  );
+  background-size: 100% 22px;
+  background-repeat: no-repeat;
 }
 
 .gift-tag:nth-child(5n) {
@@ -583,21 +650,21 @@ body {
 }
 
 .gift-tag:nth-child(odd) {
-  transform: rotate(-0.8deg);
+  transform: rotate(-1deg);
 }
 
 .gift-tag:nth-child(even) {
-  transform: rotate(0.9deg);
+  transform: rotate(1.1deg);
 }
 
 .gift-tag:nth-child(4n) {
-  transform: rotate(-1.3deg);
+  transform: rotate(-1.5deg);
 }
 
 .gift-tag:hover,
 .gift-tag:focus-visible {
-  transform: translateY(-4px) rotate(0deg);
-  box-shadow: 6px 8px 0 rgba(29, 59, 42, 0.22);
+  transform: translateY(-6px) rotate(0deg) scale(1.015);
+  box-shadow: 7px 10px 0 rgba(29, 59, 42, 0.24);
 }
 
 .gift-tag:active {
@@ -739,6 +806,47 @@ body {
     transparent calc(100% - 10px)
   );
   border-top: 8px solid var(--cranberry);
+}
+
+.envelope-card--closed {
+  background-color: var(--paper);
+  border-top: 9px solid var(--cranberry);
+}
+
+.envelope-body--closed {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .envelope-body--closed {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+.lock-gift-icon {
+  flex-shrink: 0;
+  transform: rotate(-4deg);
+}
+
+.draw-closed-badge {
+  display: inline-block;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.22rem 0.7rem;
+  background: var(--pine);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.dock-btn.is-waiting {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .wax-seal {

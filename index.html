@@ -62,6 +62,43 @@
           Nos juntamos para cerrar el año con buena parrillada, brindis navideño y dos rondas de regalos para que nadie se vaya con las manos vacías.
         </p>
 
+        <!-- Viñeta ilustrada de parrillada + regalos -->
+        <div class="hero-scene" aria-hidden="true">
+          <svg viewBox="0 0 360 88" class="scene-svg">
+            <!-- Lucecitas / estrellas -->
+            <polygon points="24,14 26,19 31,19 27,22 28,27 24,24 20,27 21,22 17,19 22,19" fill="#e3b341" stroke="#241f1a" stroke-width="1.2"/>
+            <polygon points="334,16 336,20 340,20 337,23 338,27 334,25 330,27 331,23 328,20 332,20" fill="#e3b341" stroke="#241f1a" stroke-width="1.2"/>
+            <!-- Mini parrilla festiva -->
+            <path d="M58,34 Q63,24 58,16 M72,32 Q77,22 72,14 M86,34 Q91,24 86,16" fill="none" stroke="#96282a" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+            <ellipse cx="72" cy="48" rx="28" ry="11" fill="#2b2622" stroke="#241f1a" stroke-width="2"/>
+            <line x1="48" y1="47" x2="96" y2="47" stroke="#d8ba8d" stroke-width="2"/>
+            <line x1="56" y1="58" x2="50" y2="79" stroke="#241f1a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="88" y1="58" x2="94" y2="79" stroke="#241f1a" stroke-width="3" stroke-linecap="round"/>
+            <line x1="72" y1="59" x2="72" y2="78" stroke="#241f1a" stroke-width="3" stroke-linecap="round"/>
+            <!-- Gorrito navideño sobre la parrilla -->
+            <path d="M55,40 C60,22 78,21 86,38 Z" fill="#96282a" stroke="#241f1a" stroke-width="1.6"/>
+            <rect x="52" y="37" width="36" height="6" rx="3" fill="#fcf8f0" stroke="#241f1a" stroke-width="1.4"/>
+            <circle cx="88" cy="36" r="4" fill="#fcf8f0" stroke="#241f1a" stroke-width="1.3"/>
+            <!-- Árbol de navidad central -->
+            <polygon points="178,10 154,40 166,40 146,66 210,66 190,40 202,40" fill="#1d3b2a" stroke="#241f1a" stroke-width="1.8"/>
+            <rect x="172" y="66" width="12" height="14" fill="#8b5e34" stroke="#241f1a" stroke-width="1.5"/>
+            <polygon points="178,3 181,10 188,10 182,14 184,21 178,17 172,21 174,14 168,10 175,10" fill="#e3b341" stroke="#241f1a" stroke-width="1.3"/>
+            <circle cx="171" cy="34" r="3" fill="#c6383a"/>
+            <circle cx="187" cy="48" r="3" fill="#e3b341"/>
+            <circle cx="165" cy="56" r="3" fill="#fcf8f0"/>
+            <!-- Pila de regalos -->
+            <rect x="242" y="46" width="38" height="34" rx="3" fill="#96282a" stroke="#241f1a" stroke-width="1.8"/>
+            <line x1="261" y1="46" x2="261" y2="80" stroke="#e3b341" stroke-width="4.5"/>
+            <line x1="242" y1="63" x2="280" y2="63" stroke="#e3b341" stroke-width="4.5"/>
+            <path d="M261,46 C253,36 247,42 254,46 M261,46 C269,36 275,42 268,46" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+            <rect x="286" y="54" width="30" height="26" rx="3" fill="#d8ba8d" stroke="#241f1a" stroke-width="1.8"/>
+            <line x1="301" y1="54" x2="301" y2="80" stroke="#1d3b2a" stroke-width="4"/>
+            <path d="M301,54 C295,46 290,50 296,54 M301,54 C307,46 312,50 306,54" fill="none" stroke="#1d3b2a" stroke-width="2"/>
+            <!-- Línea de piso -->
+            <line x1="18" y1="81" x2="342" y2="81" stroke="#241f1a" stroke-width="2" stroke-dasharray="6 5" opacity="0.45"/>
+          </svg>
+        </div>
+
         <!-- Ficha práctica del evento -->
         <dl class="event-card" aria-label="Datos de la reunión">
           <div class="event-card__tape" aria-hidden="true"></div>
@@ -133,19 +170,41 @@
 
       <div class="rules-collage">
         <article class="paper-note paper-note--main">
-          <div class="tape tape--left" aria-hidden="true"></div>
-          <span class="note-tag">Ronda 1 · Amigo secreto</span>
-          <h3>El intercambio principal</h3>
+          <div class="tape tape--left tape--dots" aria-hidden="true"></div>
+          <div class="note-head">
+            <div>
+              <span class="note-tag">Ronda 1 · Amigo secreto</span>
+              <h3>El intercambio principal</h3>
+            </div>
+            <svg viewBox="0 0 42 42" width="38" height="38" class="note-icon" aria-hidden="true">
+              <rect x="6" y="15" width="30" height="21" rx="3" fill="#96282a" stroke="#241f1a" stroke-width="1.6"/>
+              <rect x="4" y="11" width="34" height="7" rx="2" fill="#b03032" stroke="#241f1a" stroke-width="1.6"/>
+              <line x1="21" y1="11" x2="21" y2="36" stroke="#e3b341" stroke-width="4"/>
+              <path d="M21,11 C15,3 9,7 15,11 M21,11 C27,3 33,7 27,11" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+            </svg>
+          </div>
           <p class="price-pill">Entre S/ 50 y S/ 100</p>
           <p>
-            Cada quien le regala a la persona que le toque en el sorteo. Mira su etiqueta abajo para no fallarle con la talla, el color o las ganas.
+            Cada quien le regala a la persona que ya le tocó en el sorteo. Mira su etiqueta abajo para no fallarle con la talla, el color o las ganas.
           </p>
         </article>
 
         <article class="paper-note paper-note--kraft">
-          <div class="tape tape--right" aria-hidden="true"></div>
-          <span class="note-tag note-tag--red">Ronda 2 · El Robo</span>
-          <h3>Intercambio con robo</h3>
+          <div class="tape tape--right tape--stripes" aria-hidden="true"></div>
+          <div class="note-head">
+            <div>
+              <span class="note-tag note-tag--red">Ronda 2 · El Robo</span>
+              <h3>Intercambio con robo</h3>
+            </div>
+            <svg viewBox="0 0 42 42" width="38" height="38" class="note-icon" aria-hidden="true">
+              <rect x="7" y="13" width="17" height="17" rx="2.5" fill="#1d3b2a" stroke="#241f1a" stroke-width="1.5"/>
+              <line x1="15.5" y1="13" x2="15.5" y2="30" stroke="#fcf8f0" stroke-width="2.6"/>
+              <rect x="20" y="19" width="16" height="16" rx="2.5" fill="#96282a" stroke="#241f1a" stroke-width="1.5"/>
+              <line x1="28" y1="19" x2="28" y2="35" stroke="#e3b341" stroke-width="2.6"/>
+              <path d="M26,9 C32,6 36,9 35,14" fill="none" stroke="#241f1a" stroke-width="1.8" stroke-linecap="round"/>
+              <polygon points="35,16 31.5,11.5 37.5,11" fill="#241f1a"/>
+            </svg>
+          </div>
           <p class="price-pill price-pill--red">Máximo S/ 10</p>
           <p>
             Todos llevan un regalo envuelto de máximo S/ 10 (algo útil, chistoso o rico). Sorteamos el orden de turnos: cada quien abre un paquete nuevo o le roba el regalo a otro compañero. Un mismo regalo se puede robar como máximo 2 veces, después ya queda fijo.
@@ -185,72 +244,24 @@
         </div>
       </section>
 
-      <!-- SORTEO DEL AMIGO SECRETO -->
+      <!-- ESTADO DEL SORTEO (BLOQUEADO PORQUE YA SE REALIZÓ) -->
       <section class="draw-section" aria-labelledby="draw-heading">
-        <div class="envelope-card">
-          <div class="wax-seal" aria-hidden="true">SECRETO</div>
-          <div class="envelope-body">
-            <h2 id="draw-heading" class="section-title">Sorteo del amigo secreto</h2>
-            <p class="draw-intro">
-              Nadie se puede tocar a sí mismo. Una vez que se hace el sorteo, queda guardado y bloqueado para que no se repita.
-            </p>
-
-            <!-- Estado 1: Aún no se sortea -->
-            <div id="draw-pending" class="draw-panel">
-              <p class="draw-roster">
-                Participan: <strong>Xiomy, Gustavo, Yoshio, Luis, Zinthia, Aldo, Erick, Marcelo y Porfa</strong>.
+        <div class="envelope-card envelope-card--closed">
+          <div class="wax-seal" aria-hidden="true">CERRADO</div>
+          <div class="envelope-body envelope-body--closed">
+            <svg viewBox="0 0 54 54" width="48" height="48" class="lock-gift-icon" aria-hidden="true">
+              <rect x="11" y="23" width="32" height="23" rx="4" fill="#96282a" stroke="#241f1a" stroke-width="2"/>
+              <path d="M18,23 V16 C18,10 36,10 36,16 V23" fill="none" stroke="#1d3b2a" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="27" cy="33" r="3.2" fill="#e3b341" stroke="#241f1a" stroke-width="1.3"/>
+              <line x1="27" y1="36" x2="27" y2="41" stroke="#e3b341" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h2 id="draw-heading" class="section-title">Sorteo del amigo secreto</h2>
+              <p class="draw-closed-badge">Sorteo ya realizado · Opción bloqueada</p>
+              <p class="draw-intro">
+                Como ya hicimos el sorteo del amigo secreto, esta sección quedó cerrada para que nadie vuelva a sortear por error. ¡Sube a las etiquetas y revisa qué quiere tu persona!
               </p>
-              <div id="draw-confirm-wrap" class="draw-actions">
-                <button type="button" class="btn btn--primary" id="btn-start-draw">
-                  Sortear amigo secreto
-                </button>
-              </div>
-              <div id="draw-confirm-box" class="confirm-box" hidden>
-                <p>¿Seguros? Al confirmar se asignan todas las parejas y el sorteo queda bloqueado.</p>
-                <div class="confirm-buttons">
-                  <button type="button" class="btn btn--danger" id="btn-confirm-draw">Sí, sortear ahora</button>
-                  <button type="button" class="btn btn--ghost" id="btn-cancel-draw">Cancelar</button>
-                </div>
-              </div>
             </div>
-
-            <!-- Estado 2: Ya sorteado y bloqueado -->
-            <div id="draw-locked" class="draw-panel" hidden>
-              <div class="locked-banner">
-                <span class="locked-badge">Sorteo realizado y bloqueado</span>
-                <span class="locked-hint">Elige tu nombre para ver en privado a quién te toca regalar.</span>
-              </div>
-
-              <div class="reveal-controls">
-                <label for="secret-who" class="field-label">¿Quién eres?</label>
-                <div class="reveal-row">
-                  <select id="secret-who" class="input-select">
-                    <option value="">Selecciona tu nombre...</option>
-                  </select>
-                  <button type="button" class="btn btn--primary" id="btn-reveal-secret">
-                    Ver mi amigo secreto
-                  </button>
-                </div>
-              </div>
-
-              <div id="secret-result" class="secret-slip" hidden aria-live="polite">
-                <p class="secret-warning">Ojo: esto es secreto. No dejes que miren tu pantalla.</p>
-                <p class="secret-text">
-                  <span id="secret-giver"></span>, te toca regalarle a:
-                </p>
-                <p class="secret-target" id="secret-target"></p>
-                <div class="secret-actions">
-                  <button type="button" class="btn btn--secondary" id="btn-view-target-list">
-                    Ver su lista de deseos
-                  </button>
-                  <button type="button" class="btn btn--ghost" id="btn-hide-secret">
-                    Ocultar
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <p id="draw-error" class="form-error" hidden role="alert"></p>
           </div>
         </div>
       </section>

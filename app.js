@@ -33,7 +33,6 @@ const PRECIO_MAX = 100;
 const SYNC_INTERVAL_MS = 20000;
 
 const STORAGE_LISTAS_KEY = "intercambio_navidad_listas_v1";
-const STORAGE_SORTEO_KEY = "intercambio_navidad_sorteo_v1";
 const STORAGE_MUSICA_KEY = "intercambio_navidad_musica_v1";
 const STORAGE_NIEVE_KEY = "intercambio_navidad_nieve_v1";
 
@@ -41,7 +40,6 @@ const STORAGE_NIEVE_KEY = "intercambio_navidad_nieve_v1";
    ESTADO EN MEMORIA
    ===================================================================== */
 let listasPorPersona = {};
-let estadoSorteo = null;
 let personaActiva = null;
 let toastTimer = null;
 let lastFocusedElement = null;
@@ -182,32 +180,22 @@ function guardarLocal(clave, valor) {
 async function cargarDatos() {
   if (!usarFirebase()) {
     listasPorPersona = leerLocal(STORAGE_LISTAS_KEY, {});
-    estadoSorteo = leerLocal(STORAGE_SORTEO_KEY, null);
     renderizarEtiquetas();
-    renderizarSorteo();
     actualizarEstadoSync("Modo local (sin DB_URL)", "local");
     return;
   }
 
   const base = getBaseDbUrl();
   try {
-    const [resListas, resSorteo] = await Promise.all([
-      fetch(`${base}/listas.json`, { cache: "no-store" }),
-      fetch(`${base}/sorteo.json`, { cache: "no-store" })
-    ]);
-
-    if (!resListas.ok || !resSorteo.ok) {
+    const resListas = await fetch(`${base}/listas.json`, { cache: "no-store" });
+    if (!resListas.ok) {
       throw new Error("No se pudo leer la base de datos.");
     }
 
     const dataListas = await resListas.json();
-    const dataSorteo = await resSorteo.json();
-
     listasPorPersona = dataListas && typeof dataListas === "object" ? dataListas : {};
-    estadoSorteo = dataSorteo && dataSorteo.bloqueado ? dataSorteo : null;
 
     renderizarEtiquetas();
-    renderizarSorteo();
     actualizarEstadoSync(`Actualizado ${formatearHoraActual()}`, "ok");
   } catch {
     actualizarEstadoSync("Sin conexión a Firebase", "error");
@@ -235,38 +223,6 @@ async function guardarListaPersona(nombre, payload) {
   }
 
   listasPorPersona[nombre] = payload;
-}
-
-async function guardarSorteoEnNube(sorteoPayload) {
-  if (!usarFirebase()) {
-    guardarLocal(STORAGE_SORTEO_KEY, sorteoPayload);
-    estadoSorteo = sorteoPayload;
-    return;
-  }
-
-  const url = `${getBaseDbUrl()}/sorteo.json`;
-
-  // Verificamos primero por si alguien más presionó Sortear segundos antes
-  const checkResp = await fetch(url, { cache: "no-store" });
-  if (checkResp.ok) {
-    const existente = await checkResp.json();
-    if (existente && existente.bloqueado) {
-      estadoSorteo = existente;
-      throw new Error("YA_SORTEADO");
-    }
-  }
-
-  const putResp = await fetch(url, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(sorteoPayload)
-  });
-
-  if (!putResp.ok) {
-    throw new Error("No se pudo guardar el sorteo.");
-  }
-
-  estadoSorteo = sorteoPayload;
 }
 
 /* =====================================================================
@@ -609,74 +565,7 @@ async function copiarListaWhatsApp(nombre, datos) {
 }
 
 /* =====================================================================
-   SORTEO DEL AMIGO SECRETO (SIN AUTO-ASIGNACIÓN)
-   ===================================================================== */
-function generarAsignacionesSinRepetir(nombres) {
-  const n = nombres.length;
-  const receptores = nombres.slice();
-
-  // Muestreo aleatorio uniforme de permutaciones sin puntos fijos
-  for (let intento = 0; intento < 200; intento += 1) {
-    for (let i = n - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [receptores[i], receptores[j]] = [receptores[j], receptores[i]];
-    }
-    const valido = nombres.every((persona, idx) => persona !== receptores[idx]);
-    if (valido) {
-      const mapa = {};
-      nombres.forEach((persona, idx) => {
-        mapa[persona] = receptores[idx];
-      });
-      return mapa;
-    }
-  }
-
-  // Respaldo garantizado (ciclo de Sattolo)
-  const sattolo = nombres.slice();
-  for (let i = n - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * i);
-    [sattolo[i], sattolo[j]] = [sattolo[j], sattolo[i]];
-  }
-  const mapaRespaldo = {};
-  nombres.forEach((persona, idx) => {
-    mapaRespaldo[persona] = sattolo[idx];
-  });
-  return mapaRespaldo;
-}
-
-function renderizarSorteo() {
-  const pendingBox = document.getElementById("draw-pending");
-  const lockedBox = document.getElementById("draw-locked");
-  const select = document.getElementById("secret-who");
-  const errorBox = document.getElementById("draw-error");
-
-  if (!pendingBox || !lockedBox || !select) return;
-  errorBox.hidden = true;
-
-  if (estadoSorteo && estadoSorteo.bloqueado && estadoSorteo.asignaciones) {
-    pendingBox.hidden = true;
-    lockedBox.hidden = false;
-
-    const seleccionPrevia = select.value;
-    select.innerHTML = '<option value="">Selecciona tu nombre...</option>';
-    PARTICIPANTES.forEach((nombre) => {
-      const opt = document.createElement("option");
-      opt.value = nombre;
-      opt.textContent = nombre;
-      select.appendChild(opt);
-    });
-    if (PARTICIPANTES.includes(seleccionPrevia)) {
-      select.value = seleccionPrevia;
-    }
-  } else {
-    pendingBox.hidden = false;
-    lockedBox.hidden = true;
-    document.getElementById("secret-result").hidden = true;
-  }
-}
-
-/* =====================================================================
-   CONFETI Y COPOS DE NIEVE DISCRETOS
+   CONFETI Y COPOS DE NIEVE FESTIVOS
    ===================================================================== */
 const prefiereMovimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -755,14 +644,15 @@ function iniciarNieveDiscreta() {
   }
 
   function crearCopos() {
-    const cantidad = window.innerWidth < 640 ? 20 : 34;
-    copos = Array.from({ length: cantidad }, () => ({
+    const cantidad = window.innerWidth < 640 ? 26 : 44;
+    copos = Array.from({ length: cantidad }, (_, i) => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 1.4 + Math.random() * 2.1,
-      vy: 0.35 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.25,
-      alpha: 0.28 + Math.random() * 0.35
+      r: 1.6 + Math.random() * 2.4,
+      vy: 0.4 + Math.random() * 0.65,
+      vx: (Math.random() - 0.5) * 0.3,
+      alpha: 0.35 + Math.random() * 0.4,
+      estrella: i % 5 === 0
     }));
   }
 
@@ -780,10 +670,21 @@ function iniciarNieveDiscreta() {
       if (c.x > canvas.width + 6) c.x = -6;
       if (c.x < -6) c.x = canvas.width + 6;
 
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(252, 248, 240, ${c.alpha})`;
-      ctx.fill();
+      if (c.estrella) {
+        ctx.strokeStyle = `rgba(227, 179, 65, ${c.alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(c.x - 3.5, c.y);
+        ctx.lineTo(c.x + 3.5, c.y);
+        ctx.moveTo(c.x, c.y - 3.5);
+        ctx.lineTo(c.x, c.y + 3.5);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(252, 248, 240, ${c.alpha})`;
+        ctx.fill();
+      }
     });
 
     animId = requestAnimationFrame(dibujar);
@@ -823,7 +724,7 @@ function iniciarNieveDiscreta() {
 }
 
 /* =====================================================================
-   MÚSICA NAVIDEÑA (SIN AUTOPLAY, VOLUMEN BAJO)
+   MÚSICA NAVIDEÑA (REPRODUCCIÓN POR DEFECTO CON RESPUESTA AL PRIMER TOQUE)
    ===================================================================== */
 function iniciarControlMusica() {
   const audio = document.getElementById("bg-audio");
@@ -831,40 +732,68 @@ function iniciarControlMusica() {
   const label = document.getElementById("music-label");
   if (!audio || !btn || !label) return;
 
-  audio.volume = 0.22;
-  const prefGuardada = leerLocal(STORAGE_MUSICA_KEY, "off");
+  audio.volume = 0.24;
+  const prefGuardada = leerLocal(STORAGE_MUSICA_KEY, "on");
+  let esperandoPrimerToque = false;
 
-  function pintarBoton(sonando, pendienteRetomar = false) {
+  function pintarBoton(sonando, esperando = false) {
     btn.classList.toggle("is-playing", sonando);
+    btn.classList.toggle("is-waiting", esperando && !sonando);
     btn.setAttribute("aria-pressed", sonando ? "true" : "false");
     if (sonando) {
       label.textContent = "Pausar música";
-    } else if (pendienteRetomar) {
-      label.textContent = "Reanudar música";
+    } else if (esperando) {
+      label.textContent = "Toca para música";
     } else {
       label.textContent = "Música";
     }
   }
 
-  // Nunca inicia sola al cargar; solo recuerda si el usuario la dejó activada
-  pintarBoton(false, prefGuardada === "on");
+  async function intentarReproducir() {
+    try {
+      await audio.play();
+      esperandoPrimerToque = false;
+      guardarLocal(STORAGE_MUSICA_KEY, "on");
+      pintarBoton(true, false);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function alPrimerToque(ev) {
+    if (!esperandoPrimerToque) return;
+    if (btn.contains(ev.target)) return;
+    intentarReproducir();
+  }
+
+  if (prefGuardada !== "off") {
+    intentarReproducir().then((ok) => {
+      if (!ok) {
+        esperandoPrimerToque = true;
+        pintarBoton(false, true);
+        document.addEventListener("pointerdown", alPrimerToque, { once: true });
+        document.addEventListener("keydown", alPrimerToque, { once: true });
+      }
+    });
+  } else {
+    pintarBoton(false, false);
+  }
 
   btn.addEventListener("click", async () => {
     if (!audio.paused) {
+      esperandoPrimerToque = false;
       audio.pause();
       guardarLocal(STORAGE_MUSICA_KEY, "off");
       pintarBoton(false, false);
       return;
     }
 
-    try {
-      await audio.play();
-      guardarLocal(STORAGE_MUSICA_KEY, "on");
-      pintarBoton(true, false);
-    } catch {
+    const ok = await intentarReproducir();
+    if (!ok) {
       guardarLocal(STORAGE_MUSICA_KEY, "off");
       pintarBoton(false, false);
-      mostrarToast("Falta agregar tu archivo libre de derechos en musica/navidad.mp3");
+      mostrarToast("No se pudo reproducir musica/navidad.mp3");
     }
   });
 }
@@ -953,97 +882,6 @@ function enlazarEventos() {
     } finally {
       saveBtn.disabled = false;
       saveBtn.textContent = "Guardar etiqueta";
-    }
-  });
-
-  // Sorteo: confirmar y ejecutar
-  const confirmBox = document.getElementById("draw-confirm-box");
-  const startBtn = document.getElementById("btn-start-draw");
-  const confirmBtn = document.getElementById("btn-confirm-draw");
-  const cancelBtn = document.getElementById("btn-cancel-draw");
-  const drawError = document.getElementById("draw-error");
-
-  startBtn.addEventListener("click", () => {
-    confirmBox.hidden = false;
-    startBtn.hidden = true;
-  });
-
-  cancelBtn.addEventListener("click", () => {
-    confirmBox.hidden = true;
-    startBtn.hidden = false;
-  });
-
-  confirmBtn.addEventListener("click", async () => {
-    drawError.hidden = true;
-    confirmBtn.disabled = true;
-    confirmBtn.textContent = "Sorteando...";
-
-    const payload = {
-      bloqueado: true,
-      creadoEn: Date.now(),
-      asignaciones: generarAsignacionesSinRepetir(PARTICIPANTES)
-    };
-
-    try {
-      await guardarSorteoEnNube(payload);
-      renderizarSorteo();
-      lanzarConfeti();
-      mostrarToast("¡Sorteo listo y bloqueado! Ya pueden revisar su amigo secreto.");
-    } catch (err) {
-      if (err && err.message === "YA_SORTEADO") {
-        renderizarSorteo();
-        mostrarToast("Alguien ya había realizado el sorteo hace un momento.");
-      } else {
-        drawError.textContent =
-          "No se pudo guardar el sorteo en Firebase. Revisa las reglas o tu conexión.";
-        drawError.hidden = false;
-      }
-    } finally {
-      confirmBtn.disabled = false;
-      confirmBtn.textContent = "Sí, sortear ahora";
-      confirmBox.hidden = true;
-      startBtn.hidden = false;
-    }
-  });
-
-  // Ver mi amigo secreto
-  document.getElementById("btn-reveal-secret").addEventListener("click", () => {
-    const quien = document.getElementById("secret-who").value;
-    const resultBox = document.getElementById("secret-result");
-    const giverEl = document.getElementById("secret-giver");
-    const targetEl = document.getElementById("secret-target");
-
-    drawError.hidden = true;
-
-    if (!quien) {
-      drawError.textContent = "Primero elige tu nombre de la lista.";
-      drawError.hidden = false;
-      return;
-    }
-
-    if (!estadoSorteo || !estadoSorteo.asignaciones || !estadoSorteo.asignaciones[quien]) {
-      drawError.textContent = "No encontramos tu asignación en el sorteo.";
-      drawError.hidden = false;
-      return;
-    }
-
-    const amigo = estadoSorteo.asignaciones[quien];
-    giverEl.textContent = quien;
-    targetEl.textContent = amigo;
-    resultBox.hidden = false;
-  });
-
-  document.getElementById("btn-hide-secret").addEventListener("click", () => {
-    document.getElementById("secret-result").hidden = true;
-  });
-
-  document.getElementById("btn-view-target-list").addEventListener("click", () => {
-    const amigo = document.getElementById("secret-target").textContent.trim();
-    if (!amigo) return;
-    const tagBtn = document.querySelector(`.gift-tag[data-person="${CSS.escape(amigo)}"]`);
-    if (tagBtn) {
-      tagBtn.scrollIntoView({ behavior: "smooth", block: "center" });
-      abrirModalEtiqueta(amigo, tagBtn);
     }
   });
 }
