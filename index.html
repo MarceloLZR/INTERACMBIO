@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intercambio Navideño — 12 de diciembre</title>
+  <meta name="description" content="Listas de regalos, reglas del robo y sorteo del amigo secreto para nuestra parrillada navideña del 12 de diciembre.">
+
+  <!-- Google Fonts: Fraunces (títulos), Karla (texto) y Caveat (etiquetas a mano) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Lienzo sutil para copos de nieve y confeti -->
+  <canvas id="snow-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="fx-canvas fx-canvas--top" aria-hidden="true"></canvas>
+
+  <!-- Cinta decorativa superior tipo papel de regalo -->
+  <div class="top-ribbon" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <!-- CABECERA TIPO ÁLBUM / TARJETA DE INVITACIÓN -->
+    <header class="hero">
+      <div class="hero-main">
+        <div class="stamp-row">
+          <span class="rubber-stamp">12 DE DICIEMBRE</span>
+          <span class="hand-note">¡Hay parrillada!</span>
+        </div>
+
+        <h1 class="hero-title">Intercambio de Navidad</h1>
+        <p class="hero-lead">
+          Nos juntamos para cerrar el año con buena carne a la parrilla, algo para brindar y dos rondas de regalos para que nadie se vaya con las manos vacías.
+        </p>
+
+        <!-- Ficha práctica del evento -->
+        <dl class="event-card" aria-label="Datos de la reunión">
+          <div class="event-card__tape" aria-hidden="true"></div>
+          <div class="event-row">
+            <dt>Fecha</dt>
+            <dd id="event-date">Sábado 12 de diciembre</dd>
+          </div>
+          <div class="event-row">
+            <dt>Hora</dt>
+            <dd id="event-time">[COMPLETAR]</dd>
+          </div>
+          <div class="event-row">
+            <dt>Lugar</dt>
+            <dd id="event-place">[COMPLETAR]</dd>
+          </div>
+          <div class="event-row">
+            <dt>Plan</dt>
+            <dd>Parrillada + amigo secreto + ronda de robo</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Cuenta regresiva tipo calendario de escritorio -->
+      <aside class="countdown-box" aria-label="Cuenta regresiva hasta el 12 de diciembre">
+        <div class="twine-knot" aria-hidden="true"></div>
+        <p class="countdown-label">Falta para el 12 de dic:</p>
+        <div class="countdown-grid" id="countdown" aria-live="polite">
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-days">--</span>
+            <span class="cd-text">días</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-hours">--</span>
+            <span class="cd-text">horas</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-mins">--</span>
+            <span class="cd-text">min</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cd-secs">--</span>
+            <span class="cd-text">seg</span>
+          </div>
+        </div>
+        <p class="countdown-foot" id="countdown-note">
+          Ve pensando qué poner en tu etiqueta antes de que nos gane la parrilla.
+        </p>
+      </aside>
+    </header>
+
+    <!-- LAS DOS DINÁMICAS DE REGALOS -->
+    <section class="rules-section" aria-labelledby="rules-heading">
+      <h2 id="rules-heading" class="section-title">Las dos rondas de regalos</h2>
+
+      <div class="rules-collage">
+        <article class="paper-note paper-note--main">
+          <div class="tape tape--left" aria-hidden="true"></div>
+          <span class="note-tag">Ronda 1 · Amigo secreto</span>
+          <h3>El intercambio principal</h3>
+          <p class="price-pill">Entre S/ 50 y S/ 100</p>
+          <p>
+            Cada quien le regala a la persona que le toque en el sorteo. Mira su etiqueta abajo para no fallarle con la talla, el color o las ganas.
+          </p>
+        </article>
+
+        <article class="paper-note paper-note--kraft">
+          <div class="tape tape--right" aria-hidden="true"></div>
+          <span class="note-tag note-tag--red">Ronda 2 · El Robo</span>
+          <h3>Intercambio con robo</h3>
+          <p class="price-pill price-pill--red">Máximo S/ 10</p>
+          <p>
+            Todos llevan un regalo envuelto de máximo S/ 10 (algo útil, chistoso o rico). Sorteamos el orden de turnos: cada quien abre un paquete nuevo o le roba el regalo a otro compañero. Un mismo regalo se puede robar como máximo 2 veces, después ya queda fijo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LISTAS DE REGALOS (ETIQUETAS) -->
+    <main>
+      <section class="tags-section" aria-labelledby="tags-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="tags-heading" class="section-title">Etiquetas de deseos</h2>
+            <p class="section-sub">
+              Toca tu nombre para anotar hasta 3 ideas (de S/ 50 a S/ 100) o revisa qué quiere el resto.
+            </p>
+          </div>
+          <div class="sync-status" id="sync-status" aria-live="polite">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-text">Cargando listas...</span>
+          </div>
+        </div>
+
+        <div class="tags-grid" id="tags-grid">
+          <!-- Las 9 etiquetas se generan desde app.js -->
+        </div>
+      </section>
+
+      <!-- SORTEO DEL AMIGO SECRETO -->
+      <section class="draw-section" aria-labelledby="draw-heading">
+        <div class="envelope-card">
+          <div class="wax-seal" aria-hidden="true">SECRETO</div>
+          <div class="envelope-body">
+            <h2 id="draw-heading" class="section-title">Sorteo del amigo secreto</h2>
+            <p class="draw-intro">
+              Nadie se puede tocar a sí mismo. Una vez que se hace el sorteo, queda guardado y bloqueado para que no se repita.
+            </p>
+
+            <!-- Estado 1: Aún no se sortea -->
+            <div id="draw-pending" class="draw-panel">
+              <p class="draw-roster">
+                Participan: <strong>Xiomy, Gustavo, Yoshio, Luis, Zinthia, Aldo, Erick, Marcelo y Porfa</strong>.
+              </p>
+              <div id="draw-confirm-wrap" class="draw-actions">
+                <button type="button" class="btn btn--primary" id="btn-start-draw">
+                  Sortear amigo secreto
+                </button>
+              </div>
+              <div id="draw-confirm-box" class="confirm-box" hidden>
+                <p>¿Seguros? Al confirmar se asignan todas las parejas y el sorteo queda bloqueado.</p>
+                <div class="confirm-buttons">
+                  <button type="button" class="btn btn--danger" id="btn-confirm-draw">Sí, sortear ahora</button>
+                  <button type="button" class="btn btn--ghost" id="btn-cancel-draw">Cancelar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Estado 2: Ya sorteado y bloqueado -->
+            <div id="draw-locked" class="draw-panel" hidden>
+              <div class="locked-banner">
+                <span class="locked-badge">Sorteo realizado y bloqueado</span>
+                <span class="locked-hint">Elige tu nombre para ver en privado a quién te toca regalar.</span>
+              </div>
+
+              <div class="reveal-controls">
+                <label for="secret-who" class="field-label">¿Quién eres?</label>
+                <div class="reveal-row">
+                  <select id="secret-who" class="input-select">
+                    <option value="">Selecciona tu nombre...</option>
+                  </select>
+                  <button type="button" class="btn btn--primary" id="btn-reveal-secret">
+                    Ver mi amigo secreto
+                  </button>
+                </div>
+              </div>
+
+              <div id="secret-result" class="secret-slip" hidden aria-live="polite">
+                <p class="secret-warning">Ojo: esto es secreto. No dejes que miren tu pantalla.</p>
+                <p class="secret-text">
+                  <span id="secret-giver"></span>, te toca regalarle a:
+                </p>
+                <p class="secret-target" id="secret-target"></p>
+                <div class="secret-actions">
+                  <button type="button" class="btn btn--secondary" id="btn-view-target-list">
+                    Ver su lista de deseos
+                  </button>
+                  <button type="button" class="btn btn--ghost" id="btn-hide-secret">
+                    Ocultar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <p id="draw-error" class="form-error" hidden role="alert"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Hecho para el grupo · 12 de diciembre · Parrillada e intercambio</p>
+    </footer>
+  </div>
+
+  <!-- CONTROLES FLOTANTES: MÚSICA Y COPOS -->
+  <div class="floating-dock" aria-label="Controles de ambiente">
+    <button
+      type="button"
+      class="dock-btn"
+      id="btn-music"
+      aria-pressed="false"
+      title="Activar o pausar música navideña"
+    >
+      <span class="dock-icon" aria-hidden="true">♪</span>
+      <span id="music-label">Música</span>
+    </button>
+
+    <button
+      type="button"
+      class="dock-btn dock-btn--small"
+      id="btn-snow"
+      aria-pressed="true"
+      title="Prender o apagar copos de nieve"
+    >
+      <span aria-hidden="true">❄</span>
+      <span class="sr-only">Copos de nieve</span>
+    </button>
+  </div>
+
+  <!-- Audio sin autoplay; reemplaza musica/navidad.mp3 con tu pista -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="musica/navidad.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- MODAL PARA VER / EDITAR UNA ETIQUETA -->
+  <div class="modal-backdrop" id="tag-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-hole" aria-hidden="true"></div>
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Etiqueta de regalo</p>
+          <h2 id="modal-title" class="modal-name">Nombre</h2>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-modal" aria-label="Cerrar ventana">
+          ✕
+        </button>
+      </div>
+
+      <!-- Vista de lectura de la lista -->
+      <div id="modal-view" class="modal-body" hidden>
+        <div id="view-ideas-list" class="view-ideas"></div>
+
+        <div id="view-gustos-box" class="view-gustos" hidden>
+          <h3>Gustos, tallas o colores</h3>
+          <p id="view-gustos-text"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn--primary" id="btn-switch-edit">
+            Editar lista
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-copy-whatsapp">
+            Copiar mi lista
+          </button>
+        </div>
+      </div>
+
+      <!-- Formulario de edición -->
+      <form id="modal-form" class="modal-body" novalidate hidden>
+        <p class="form-hint">
+          Anota hasta 3 ideas de regalo. El precio de cada una debe ir entre <strong>S/ 50</strong> y <strong>S/ 100</strong>.
+        </p>
+
+        <fieldset class="idea-group">
+          <legend>Idea 1</legend>
+          <div class="field">
+            <label for="idea-1-text">¿Qué te gustaría?</label>
+            <input type="text" id="idea-1-text" maxlength="120" placeholder="Ej. Audífonos bluetooth o polo de algodón">
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="idea-1-price">Precio aprox. (S/)</label>
+              <input type="number" id="idea-1-price" min="50" max="100" step="1" inputmode="numeric" placeholder="50 - 100">
+            </div>
+            <div class="field">
+              <label for="idea-1-link">Tienda o enlace (opcional)</label>
+              <input type="text" id="idea-1-link" maxlength="250" placeholder="Ej. Falabella o https://...">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="idea-group">
+          <legend>Idea 2 (opcional)</legend>
+          <div class="field">
+            <label for="idea-2-text">¿Qué te gustaría?</label>
+            <input type="text" id="idea-2-text" maxlength="120" placeholder="Ej. Termo para el café de la chamba">
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="idea-2-price">Precio aprox. (S/)</label>
+              <input type="number" id="idea-2-price" min="50" max="100" step="1" inputmode="numeric" placeholder="50 - 100">
+            </div>
+            <div class="field">
+              <label for="idea-2-link">Tienda o enlace (opcional)</label>
+              <input type="text" id="idea-2-link" maxlength="250" placeholder="Tienda o link">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="idea-group">
+          <legend>Idea 3 (opcional)</legend>
+          <div class="field">
+            <label for="idea-3-text">¿Qué te gustaría?</label>
+            <input type="text" id="idea-3-text" maxlength="120" placeholder="Ej. Libro, juego de mesa o gorra">
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="idea-3-price">Precio aprox. (S/)</label>
+              <input type="number" id="idea-3-price" min="50" max="100" step="1" inputmode="numeric" placeholder="50 - 100">
+            </div>
+            <div class="field">
+              <label for="idea-3-link">Tienda o enlace (opcional)</label>
+              <input type="text" id="idea-3-link" maxlength="250" placeholder="Tienda o link">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="gustos-input">Gustos, tallas o colores</label>
+          <textarea id="gustos-input" rows="3" maxlength="320" placeholder="Ej. Talla M, colores oscuros o verde, me gusta el café pasado, cero tazas porfa."></textarea>
+        </div>
+
+        <p id="form-error" class="form-error" hidden role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn--primary" id="btn-save-list">
+            Guardar etiqueta
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-copy-whatsapp-form">
+            Copiar mi lista
+          </button>
+          <button type="button" class="btn btn--ghost" id="btn-cancel-edit" hidden>
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Aviso flotante (toast) -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

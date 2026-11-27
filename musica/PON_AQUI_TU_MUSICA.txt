@@ -1,0 +1,13 @@
+Coloca aquí tu archivo de audio MP3 libre de derechos con el nombre exacto:
+
+navidad.mp3
+
+Ruta final esperada:
+musica/navidad.mp3
+
+Opciones gratuitas y libres de derechos:
+- Pixabay Music (pixabay.com/music) buscando "christmas instrumental" o "cozy holiday"
+- Free Music Archive (freemusicarchive.org) con licencia Creative Commons
+- YouTube Audio Library (música instrumental sin atribución)
+
+Puedes borrar este archivo .txt una vez que pongas navidad.mp3, o dejarlo sin problema.
