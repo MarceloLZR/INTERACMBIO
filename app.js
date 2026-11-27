@@ -644,16 +644,36 @@ function iniciarNieveDiscreta() {
   }
 
   function crearCopos() {
-    const cantidad = window.innerWidth < 640 ? 26 : 44;
+    const cantidad = window.innerWidth < 640 ? 45 : 78;
     copos = Array.from({ length: cantidad }, (_, i) => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: 1.6 + Math.random() * 2.4,
-      vy: 0.4 + Math.random() * 0.65,
-      vx: (Math.random() - 0.5) * 0.3,
-      alpha: 0.35 + Math.random() * 0.4,
-      estrella: i % 5 === 0
+      r: 1.8 + Math.random() * 2.8,
+      vy: 0.45 + Math.random() * 0.95,
+      vx: (Math.random() - 0.5) * 0.45,
+      swayOffset: Math.random() * Math.PI * 2,
+      swayAmp: 0.25 + Math.random() * 0.45,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.015,
+      alpha: 0.45 + Math.random() * 0.45,
+      tipo: i % 6 === 0 ? "cristal" : i % 9 === 0 ? "dorado" : "copo"
     }));
+  }
+
+  function dibujarCristal(x, y, size, rot, alpha) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.strokeStyle = `rgba(252, 248, 240, ${alpha})`;
+    ctx.lineWidth = 1.25;
+    for (let i = 0; i < 3; i += 1) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(-size, 0);
+      ctx.lineTo(size, 0);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   function dibujar() {
@@ -661,24 +681,25 @@ function iniciarNieveDiscreta() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     copos.forEach((c) => {
+      c.swayOffset += 0.018;
       c.y += c.vy;
-      c.x += c.vx;
-      if (c.y > canvas.height + 6) {
-        c.y = -6;
+      c.x += c.vx + Math.sin(c.swayOffset) * c.swayAmp;
+      c.rot += c.vrot;
+
+      if (c.y > canvas.height + 10) {
+        c.y = -10;
         c.x = Math.random() * canvas.width;
       }
-      if (c.x > canvas.width + 6) c.x = -6;
-      if (c.x < -6) c.x = canvas.width + 6;
+      if (c.x > canvas.width + 10) c.x = -10;
+      if (c.x < -10) c.x = canvas.width + 10;
 
-      if (c.estrella) {
-        ctx.strokeStyle = `rgba(227, 179, 65, ${c.alpha})`;
-        ctx.lineWidth = 1.2;
+      if (c.tipo === "cristal") {
+        dibujarCristal(c.x, c.y, c.r + 2.2, c.rot, c.alpha);
+      } else if (c.tipo === "dorado") {
         ctx.beginPath();
-        ctx.moveTo(c.x - 3.5, c.y);
-        ctx.lineTo(c.x + 3.5, c.y);
-        ctx.moveTo(c.x, c.y - 3.5);
-        ctx.lineTo(c.x, c.y + 3.5);
-        ctx.stroke();
+        ctx.arc(c.x, c.y, c.r * 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(242, 203, 108, ${c.alpha * 0.85})`;
+        ctx.fill();
       } else {
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
