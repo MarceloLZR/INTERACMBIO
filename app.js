@@ -1,10 +1,8 @@
 /* =====================================================================
-   CONFIGURACIÓN PRINCIPAL (edita aquí lo que falta)
+   CONFIGURACIÓN PRINCIPAL 
    ===================================================================== */
 
-// 1. Pega aquí la URL de tu Firebase Realtime Database (sin "/" al final).
-//    Ejemplo: "https://mi-intercambio-default-rtdb.firebaseio.com"
-//    Si queda vacía, la página guarda todo en este navegador (localStorage).
+
 const DB_URL = "https://intercambio-navidad-81615-default-rtdb.firebaseio.com";
 
 // 2. Datos del evento (cambia la hora, el lugar o la fecha si hace falta)
@@ -24,8 +22,7 @@ const PARTICIPANTES = [
   "Zinthia",
   "Aldo",
   "Erick",
-  "Marcelo",
-  "Porfa"
+  "Marcelo"
 ];
 
 const PRECIO_MIN = 50;
@@ -664,8 +661,8 @@ function iniciarNieveDiscreta() {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
-    ctx.strokeStyle = `rgba(252, 248, 240, ${alpha})`;
-    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = `rgba(128, 150, 146, ${alpha * 0.72})`;
+    ctx.lineWidth = 1.3;
     for (let i = 0; i < 3; i += 1) {
       ctx.rotate(Math.PI / 3);
       ctx.beginPath();
@@ -697,14 +694,17 @@ function iniciarNieveDiscreta() {
         dibujarCristal(c.x, c.y, c.r + 2.2, c.rot, c.alpha);
       } else if (c.tipo === "dorado") {
         ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r * 0.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(242, 203, 108, ${c.alpha * 0.85})`;
+        ctx.arc(c.x, c.y, c.r * 0.85, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(196, 148, 48, ${c.alpha * 0.55})`;
         ctx.fill();
       } else {
         ctx.beginPath();
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(252, 248, 240, ${c.alpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, c.alpha + 0.15)})`;
         ctx.fill();
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(155, 140, 120, ${c.alpha * 0.45})`;
+        ctx.stroke();
       }
     });
 
